@@ -2,9 +2,26 @@
 
 保险面谈陪练里「模拟客户回复」的批量评测与提示词自进化闭环。
 
-健康财富规划师（HWP）与潜在客户面谈时，模型扮演客户给出下一条回复。本仓库把这条回复批量跑出来，按约 17 个维度打 ABCD 档，再经深钻诊断、人工校准、改提示词、复跑对比，决定采纳或回滚。
+健康财富规划师（HWP）与潜在客户面谈时，模型扮演客户给出下一条回复。本仓库把这条回复批量跑出来，按约 18 个维度打 ABCD 档，再经深钻诊断、人工校准、改提示词、复跑对比，决定采纳或回滚。
 
-仓库地址：[github.com/TayLi-LXY/TK-FACING-REPLY-EVAL](https://github.com/TayLi-LXY/TK-FACING-REPLY-EVAL)
+- **项目演示页（GitHub Pages）：** [tayli-lxy.github.io/TK-FACING-REPLY-EVAL](https://tayli-lxy.github.io/TK-FACING-REPLY-EVAL/)
+- **面试 / 评审速览：** [项目介绍.md](./项目介绍.md)（问题、规模、技术、演示路径）
+- **仓库：** [github.com/TayLi-LXY/TK-FACING-REPLY-EVAL](https://github.com/TayLi-LXY/TK-FACING-REPLY-EVAL)
+- **简历摘要：** [简历.md](./简历.md)
+- **本地演示：** Web 工作台 http://127.0.0.1:5173（见下方「Web」）
+
+> Pages 开启方式：仓库 Settings → Pages → Source = Deploy from branch → `main` / **`/docs`**。
+
+## 规模与结果（可核对）
+
+| 指标 | 数值 |
+| --- | --- |
+| 全量测评池 | 285 条 / 29 场景实例（接触 + 成交面谈） |
+| 脏样本质控 | 291 行中命中 137（47.1%），主集候选 154 |
+| 单轮基准集 | 60 条 / 9 场景（分层抽样，`seed=42`） |
+| 单轮跑批 | 60 × ~18 维 ABCD；并发生成默认 3 workers |
+| 示例提升（scenes=5,18,27） | 均分 78.6 → 86.4（+7.8）；硬违规相关维 C/D 率约 12.5% → 5.2% |
+| 闭环门控 | 校准与采纳须人工确认；v1/v2 均分与 C/D 率对比，回退可建议回滚 |
 
 ## 它做什么
 
@@ -32,7 +49,7 @@ RUNNING_V1 → DEEP_DIVING → WAITING_ANNOTATION
 | 角色 | 提示词 | 脚本 | 职责 |
 | --- | --- | --- | --- |
 | Generator | `agents/generator/` | `run.py` | 扮演客户，写出 `生产回复` |
-| Scorer | `agents/scorer/` | `eval.py` | 约 17 维 ABCD 打分并给理由 |
+| Scorer | `agents/scorer/` | `eval.py` | 约 18 维 ABCD 打分并给理由 |
 | Analyzer | `agents/analyzer/` | `loop_analyze.py` | 按维诊断，再汇总成优化方向 |
 | Annotator | — | `loop_annotate.py` | 人确认采纳或驳回方向 |
 | Optimizer | `agents/optimizer/` | `loop_optimize.py` | 按校准结论改写完整提示词草稿 |
