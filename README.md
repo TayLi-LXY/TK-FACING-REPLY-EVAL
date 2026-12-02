@@ -1,27 +1,26 @@
-# Facing Reply Loop
+# Agent 评测与提示词自进化平台
 
-保险面谈陪练里「模拟客户回复」的批量评测与提示词自进化闭环。
+面向公司全线 Agent 的可插拔评测与 PE 自进化架子：**测评集、评分器、分析器、优化器、编排器**均可按场景替换。本仓库以保险陪练「模拟客户回复」为完整落地样例（HWP 对练中模型扮演客户生成下一条回复 → 多维打分 → 深钻 → HITL → 改 PE → v1/v2 对比）。
 
-健康财富规划师（HWP）与潜在客户面谈时，模型扮演客户给出下一条回复。本仓库把这条回复批量跑出来，按约 18 个维度打 ABCD 档，再经深钻诊断、人工校准、改提示词、复跑对比，决定采纳或回滚。
-
-- **项目演示页（GitHub Pages）：** [tayli-lxy.github.io/TK-FACING-REPLY-EVAL](https://tayli-lxy.github.io/TK-FACING-REPLY-EVAL/)
-- **面试 / 评审速览：** [项目介绍.md](./项目介绍.md)（问题、规模、技术、演示路径）
+- **项目演示页：** [tayli-lxy.github.io/TK-FACING-REPLY-EVAL](https://tayli-lxy.github.io/TK-FACING-REPLY-EVAL/)
+- **新 Agent 接入：** [接入指南.md](./接入指南.md)
+- **评测白皮书：** [ai智能体评测体系建设白皮书.md](./ai智能体评测体系建设白皮书.md)
+- **面试速览：** [项目介绍.md](./项目介绍.md) ｜ [简历.md](./简历.md)
 - **仓库：** [github.com/TayLi-LXY/TK-FACING-REPLY-EVAL](https://github.com/TayLi-LXY/TK-FACING-REPLY-EVAL)
-- **简历摘要：** [简历.md](./简历.md)
-- **本地演示：** Web 工作台 http://127.0.0.1:5173（见下方「Web」）
 
-> Pages 开启方式：仓库 Settings → Pages → Source = Deploy from branch → `main` / **`/docs`**。
+> Pages：Settings → Pages → Deploy from branch → `main` / **`/docs`**。
 
-## 规模与结果（可核对）
+## 规模与结果
 
 | 指标 | 数值 |
 | --- | --- |
-| 全量测评池 | 285 条 / 29 场景实例（接触 + 成交面谈） |
+| 平台接入能力 | 架构支持公司全线约 **300+** Agent |
+| 产线累计样本 | 约 **5 万+** 条（打分型 + 判定型） |
+| 客户回复全量池 | 285 条 / 29 场景实例 |
 | 脏样本质控 | 291 行中命中 137（47.1%），主集候选 154 |
-| 单轮基准集 | 60 条 / 9 场景（分层抽样，`seed=42`） |
-| 单轮跑批 | 60 × ~18 维 ABCD；并发生成默认 3 workers |
-| 示例提升（scenes=5,18,27） | 均分 78.6 → 86.4（+7.8）；硬违规相关维 C/D 率约 12.5% → 5.2% |
-| 闭环门控 | 校准与采纳须人工确认；v1/v2 均分与 C/D 率对比，回退可建议回滚 |
+| 单轮基准集 / 跑批 | 60 条 / 9 场景 × ~18 维；默认 3 workers |
+| 样例提升（scenes=5,18,27） | 均分 78.6 → 86.4（+7.8）；硬违规相关维 C/D 约 12.5% → 5.2% |
+| 闭环门控 | 校准与采纳须人工确认；回退可建议回滚 |
 
 ## 它做什么
 

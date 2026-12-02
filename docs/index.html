@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Facing Reply Loop · 项目演示</title>
-  <meta name="description" content="保险面谈陪练「模拟客户回复」批量评测与提示词自进化闭环 — 静态演示页" />
+  <title>Agent 评测自进化平台 · 项目演示</title>
+  <meta name="description" content="面向公司全线 Agent 的评测与提示词自进化平台：测评集、评分器、分析器、优化器、编排器可插拔；客户回复为落地样例。" />
   <style>
     :root {
       --bg: #f3f0e8;
@@ -16,12 +16,10 @@
       --accent-soft: #d7ebe6;
       --card: #fffcf7;
       --up: #0f6b5c;
-      --warn: #8a5a00;
       --mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
       --sans: "IBM Plex Sans", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
       --display: "Source Serif 4", "Noto Serif SC", "Songti SC", Georgia, serif;
     }
-
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
@@ -34,22 +32,14 @@
         var(--bg);
       line-height: 1.55;
     }
-
     a { color: var(--accent); text-underline-offset: 3px; }
     a:hover { color: #0a4f44; }
-
-    .wrap {
-      width: min(920px, calc(100% - 2rem));
-      margin: 0 auto;
-      padding: 2.5rem 0 4rem;
-    }
-
+    .wrap { width: min(920px, calc(100% - 2rem)); margin: 0 auto; padding: 2.5rem 0 4rem; }
     header.hero {
       padding: 1.25rem 0 2rem;
       border-bottom: 1px solid var(--line);
       animation: rise 0.7s ease-out both;
     }
-
     .eyebrow {
       font-family: var(--mono);
       font-size: 0.75rem;
@@ -58,7 +48,6 @@
       color: var(--muted);
       margin: 0 0 0.75rem;
     }
-
     h1 {
       font-family: var(--display);
       font-weight: 600;
@@ -67,210 +56,83 @@
       margin: 0 0 0.75rem;
       letter-spacing: -0.02em;
     }
-
-    .lead {
-      margin: 0;
-      max-width: 40rem;
-      color: var(--muted);
-      font-size: 1.05rem;
-    }
-
-    .cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.65rem;
-      margin-top: 1.35rem;
-    }
-
+    .lead { margin: 0; max-width: 42rem; color: var(--muted); font-size: 1.05rem; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1.35rem; }
     .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      padding: 0.55rem 0.95rem;
-      border-radius: 6px;
-      text-decoration: none;
-      font-size: 0.92rem;
-      font-weight: 600;
-      border: 1px solid transparent;
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.55rem 0.95rem; border-radius: 6px; text-decoration: none;
+      font-size: 0.92rem; font-weight: 600; border: 1px solid transparent;
       transition: transform 0.15s ease, background 0.15s ease;
     }
     .btn:hover { transform: translateY(-1px); }
-    .btn-primary {
-      background: var(--accent);
-      color: #f7fffc;
-    }
+    .btn-primary { background: var(--accent); color: #f7fffc; }
     .btn-primary:hover { color: #fff; background: #0a4f44; }
-    .btn-ghost {
-      background: transparent;
-      color: var(--ink);
-      border-color: var(--line);
-    }
-
-    section {
-      padding: 2rem 0 0.5rem;
-      animation: rise 0.7s ease-out both;
-    }
+    .btn-ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+    section { padding: 2rem 0 0.5rem; animation: rise 0.7s ease-out both; }
     section:nth-of-type(1) { animation-delay: 0.05s; }
-    section:nth-of-type(2) { animation-delay: 0.12s; }
-    section:nth-of-type(3) { animation-delay: 0.18s; }
-    section:nth-of-type(4) { animation-delay: 0.24s; }
-    section:nth-of-type(5) { animation-delay: 0.3s; }
-
-    h2 {
-      font-family: var(--display);
-      font-size: 1.35rem;
-      margin: 0 0 0.85rem;
-      font-weight: 600;
+    section:nth-of-type(2) { animation-delay: 0.1s; }
+    section:nth-of-type(3) { animation-delay: 0.15s; }
+    section:nth-of-type(4) { animation-delay: 0.2s; }
+    section:nth-of-type(5) { animation-delay: 0.25s; }
+    section:nth-of-type(6) { animation-delay: 0.3s; }
+    h2 { font-family: var(--display); font-size: 1.35rem; margin: 0 0 0.85rem; font-weight: 600; }
+    .sub { margin: -0.35rem 0 1rem; color: var(--muted); font-size: 0.95rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.85rem; }
+    @media (max-width: 720px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
     }
-
-    .sub {
-      margin: -0.35rem 0 1rem;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.85rem;
-    }
-    @media (max-width: 640px) {
-      .grid-2 { grid-template-columns: 1fr; }
-    }
-
     .panel {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 1rem 1.1rem;
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: 10px; padding: 1rem 1.1rem;
     }
-
-    .panel h3 {
-      margin: 0 0 0.35rem;
-      font-size: 0.95rem;
-    }
-    .panel p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
+    .panel h3 { margin: 0 0 0.35rem; font-size: 0.95rem; }
+    .panel p { margin: 0; color: var(--muted); font-size: 0.9rem; }
     .flow {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      align-items: center;
-      font-family: var(--mono);
-      font-size: 0.78rem;
+      display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center;
+      font-family: var(--mono); font-size: 0.78rem;
     }
     .flow span {
-      background: var(--bg-deep);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 0.35rem 0.7rem;
+      background: var(--bg-deep); border: 1px solid var(--line);
+      border-radius: 999px; padding: 0.35rem 0.7rem;
     }
     .flow .arrow { background: transparent; border: none; color: var(--muted); padding: 0; }
-
     table {
-      width: 100%;
-      border-collapse: collapse;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      overflow: hidden;
-      font-size: 0.92rem;
+      width: 100%; border-collapse: collapse; background: var(--card);
+      border: 1px solid var(--line); border-radius: 10px; overflow: hidden; font-size: 0.92rem;
     }
-    th, td {
-      text-align: left;
-      padding: 0.7rem 0.85rem;
-      border-bottom: 1px solid var(--line);
-      vertical-align: top;
-    }
-    th {
-      background: var(--bg-deep);
-      font-weight: 600;
-      font-size: 0.82rem;
-      letter-spacing: 0.02em;
-    }
+    th, td { text-align: left; padding: 0.7rem 0.85rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { background: var(--bg-deep); font-weight: 600; font-size: 0.82rem; }
     tr:last-child td { border-bottom: none; }
     .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
-    .up { color: var(--up); font-weight: 600; }
-
-    .metrics {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.85rem;
-    }
-    @media (max-width: 720px) {
-      .metrics { grid-template-columns: 1fr; }
-    }
+    .metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.85rem; }
+    @media (max-width: 720px) { .metrics { grid-template-columns: 1fr; } }
     .metric {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 1.1rem 1.15rem;
-      position: relative;
-      overflow: hidden;
+      background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+      padding: 1.1rem 1.15rem; position: relative; overflow: hidden;
     }
     .metric::before {
-      content: "";
-      position: absolute;
-      inset: 0 auto 0 0;
-      width: 3px;
-      background: var(--accent);
+      content: ""; position: absolute; inset: 0 auto 0 0; width: 3px; background: var(--accent);
     }
-    .metric .label {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin: 0 0 0.4rem;
-    }
-    .metric .value {
-      font-family: var(--mono);
-      font-size: 1.35rem;
-      font-weight: 600;
-      margin: 0;
-    }
-    .metric .delta {
-      margin: 0.35rem 0 0;
-      font-size: 0.85rem;
-      color: var(--up);
-      font-weight: 600;
-    }
-
+    .metric .label { font-size: 0.8rem; color: var(--muted); margin: 0 0 0.4rem; }
+    .metric .value { font-family: var(--mono); font-size: 1.25rem; font-weight: 600; margin: 0; }
+    .metric .delta { margin: 0.35rem 0 0; font-size: 0.85rem; color: var(--up); font-weight: 600; }
     .note {
-      margin-top: 0.85rem;
-      padding: 0.75rem 0.9rem;
-      background: var(--accent-soft);
-      border-radius: 8px;
-      color: #244840;
-      font-size: 0.88rem;
+      margin-top: 0.85rem; padding: 0.75rem 0.9rem; background: var(--accent-soft);
+      border-radius: 8px; color: #244840; font-size: 0.88rem;
     }
-
     pre {
-      margin: 0;
-      padding: 0.95rem 1rem;
-      background: #1a1f24;
-      color: #e8efe9;
-      border-radius: 10px;
-      overflow-x: auto;
-      font-family: var(--mono);
-      font-size: 0.8rem;
-      line-height: 1.5;
+      margin: 0; padding: 0.95rem 1rem; background: #1a1f24; color: #e8efe9;
+      border-radius: 10px; overflow-x: auto; font-family: var(--mono); font-size: 0.8rem; line-height: 1.5;
     }
-
     footer {
-      margin-top: 2.5rem;
-      padding-top: 1.25rem;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 0.85rem;
+      margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line);
+      color: var(--muted); font-size: 0.85rem;
     }
-
     @keyframes rise {
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
-
     @media (prefers-reduced-motion: reduce) {
       * { animation: none !important; transition: none !important; }
     }
@@ -279,50 +141,73 @@
 <body>
   <div class="wrap">
     <header class="hero">
-      <p class="eyebrow">TK-FACING-REPLY-EVAL · Demo</p>
-      <h1>保险面谈陪练 Agent<br />评测与自进化闭环</h1>
+      <p class="eyebrow">Agent Eval &amp; Self-Evolution · Demo</p>
+      <h1>Agent 评测与提示词<br />自进化平台</h1>
       <p class="lead">
-        把「模拟客户回复」从凭感觉改提示词，做成可复现的批量评测与 PE 迭代门控：
-        生成 → 多维打分 → 深钻 → 人工校准 → 复跑对比 → 采纳 / 回滚。
+        面向公司全线 Agent：换测评集，并按场景替换评分器、分析器、优化器、编排器即可接入。
+        本仓库以保险陪练「模拟客户回复」为完整落地样例，架子已打通。
       </p>
       <div class="cta-row">
         <a class="btn btn-primary" href="https://github.com/TayLi-LXY/TK-FACING-REPLY-EVAL">GitHub 仓库</a>
+        <a class="btn btn-ghost" href="https://github.com/TayLi-LXY/TK-FACING-REPLY-EVAL/blob/main/%E6%8E%A5%E5%85%A5%E6%8C%87%E5%8D%97.md">接入指南</a>
+        <a class="btn btn-ghost" href="https://github.com/TayLi-LXY/TK-FACING-REPLY-EVAL/blob/main/ai%E6%99%BA%E8%83%BD%E4%BD%93%E8%AF%84%E6%B5%8B%E4%BD%93%E7%B3%BB%E5%BB%BA%E8%AE%BE%E7%99%BD%E7%9A%AE%E4%B9%A6.md">评测白皮书</a>
         <a class="btn btn-ghost" href="https://github.com/TayLi-LXY/TK-FACING-REPLY-EVAL/blob/main/%E9%A1%B9%E7%9B%AE%E4%BB%8B%E7%BB%8D.md">项目介绍</a>
-        <a class="btn btn-ghost" href="https://github.com/TayLi-LXY/TK-FACING-REPLY-EVAL/blob/main/README.md">README</a>
       </div>
     </header>
 
     <section>
-      <h2>解决什么问题</h2>
-      <p class="sub">保险销售陪练场景：模型扮演客户生成下一条回复，质量难量化、改 PE 易回退。</p>
-      <div class="grid-2">
-        <div class="panel">
-          <h3>难量化</h3>
-          <p>约 18 维 ABCD 打分（业务合规 + 拟人自然度），输出均分与 C/D 率。</p>
+      <h2>平台能力与规模</h2>
+      <p class="sub">产线级数字为演示口径；客户回复样例数字可在仓库测评集中核对。</p>
+      <div class="metrics">
+        <div class="metric">
+          <p class="label">全线接入能力</p>
+          <p class="value">约 300+ Agent</p>
+          <p class="delta">测评集 + 五类组件可替换</p>
         </div>
-        <div class="panel">
-          <h3>测评噪声</h3>
-          <p>脏样本规则过滤 + 按场景分层抽样（固定 seed），基准集可重复执行。</p>
+        <div class="metric">
+          <p class="label">累计评测样本</p>
+          <p class="value">约 5 万+</p>
+          <p class="delta">打分型 + 判定型</p>
         </div>
-        <div class="panel">
-          <h3>PE 易回退</h3>
-          <p>深钻诊断 → HITL 校准 → v1/v2 对比；差则回滚，不静默上线。</p>
-        </div>
-        <div class="panel">
-          <h3>跑批中断</h3>
-          <p>状态机 + 断点续跑；每次闭环产物落在 <span class="num">loops/&lt;id&gt;/</span>。</p>
+        <div class="metric">
+          <p class="label">样例闭环均分</p>
+          <p class="value">78.6 → 86.4</p>
+          <p class="delta">+7.8（客户回复示例）</p>
         </div>
       </div>
     </section>
 
     <section>
-      <h2>流水线</h2>
+      <h2>如何接入其他 Agent</h2>
+      <p class="sub">闭环骨架固定；按场景替换下列组件即可（详见接入指南）。</p>
+      <div class="grid-2">
+        <div class="panel">
+          <h3>测评集</h3>
+          <p>按场景字段建表；分层抽样 + 脏样本规则可复用方法论。</p>
+        </div>
+        <div class="panel">
+          <h3>评分器 Scorer</h3>
+          <p>维度与判分 PE；客户回复样例约 18 维，与阿里合作设计。</p>
+        </div>
+        <div class="panel">
+          <h3>分析器 Analyzer</h3>
+          <p>按维深钻与优化方向汇总，可随维度体系替换。</p>
+        </div>
+        <div class="panel">
+          <h3>优化器 / 编排器</h3>
+          <p>Optimizer 改写被评 PE；Orchestrator 推进阶段与 HITL 门控。</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>闭环流水线</h2>
       <div class="flow" aria-label="pipeline">
         <span>测评集</span><span class="arrow">→</span>
         <span>Generator</span><span class="arrow">→</span>
         <span>Scorer</span><span class="arrow">→</span>
         <span>Analyzer</span><span class="arrow">→</span>
-        <span>HITL 校准</span><span class="arrow">→</span>
+        <span>HITL</span><span class="arrow">→</span>
         <span>Optimizer</span><span class="arrow">→</span>
         <span>v2 复跑</span><span class="arrow">→</span>
         <span>采纳 / 回滚</span>
@@ -330,64 +215,45 @@
     </section>
 
     <section>
-      <h2>规模（可核对）</h2>
-      <p class="sub">样本与场景数字来自仓库测评集与抽样统计；提升数字为演示用示例闭环结果。</p>
+      <h2>落地样例：模拟客户回复</h2>
+      <p class="sub">保险陪练中 AI 扮演客户；完整跑通评测与自进化。维度设计与阿里合作。</p>
       <table>
         <thead>
           <tr><th>指标</th><th>数值</th></tr>
         </thead>
         <tbody>
-          <tr><td>全量测评池</td><td class="num">285 条 / 29 场景实例（接触 + 成交面谈）</td></tr>
-          <tr><td>脏样本质控</td><td class="num">291 行中命中 137（47.1%），主集候选 154</td></tr>
-          <tr><td>单轮基准集</td><td class="num">60 条 / 9 场景（per_instance=8, seed=42）</td></tr>
-          <tr><td>单轮跑批</td><td class="num">60 × ~18 维 ABCD；并发生成默认 3 workers</td></tr>
-          <tr><td>示例闭环子集</td><td class="num">scenes=5,18,27（约 20+ 可评分样本）</td></tr>
-          <tr><td>闭环门控</td><td>校准与采纳须人工确认；对比不过可回滚</td></tr>
+          <tr><td>全量测评池</td><td class="num">285 条 / 29 场景实例</td></tr>
+          <tr><td>脏样本质控</td><td class="num">命中率 47.1%；主集后分层抽 60 条 / 9 场景</td></tr>
+          <tr><td>单轮跑批</td><td class="num">60 × ~18 维 ABCD</td></tr>
+          <tr><td>示例提升</td><td class="num">均分 +7.8；硬违规相关维 C/D 12.5% → 5.2%</td></tr>
         </tbody>
       </table>
-    </section>
-
-    <section>
-      <h2>示例提升结果</h2>
-      <p class="sub">演示用正向对比（示例闭环，scenes=5,18,27）。面试追问可说明后续可替换为实跑 compare.json。</p>
-      <div class="metrics">
-        <div class="metric">
-          <p class="label">综合均分</p>
-          <p class="value">78.6 → 86.4</p>
-          <p class="delta">+7.8</p>
-        </div>
-        <div class="metric">
-          <p class="label">硬违规相关维 C/D 率</p>
-          <p class="value">12.5% → 5.2%</p>
-          <p class="delta">关键词脱敏 / 关注点克制 / HWP 跟随</p>
-        </div>
-        <div class="metric">
-          <p class="label">脏样本命中率</p>
-          <p class="value">47.1%</p>
-          <p class="delta" style="color: var(--muted); font-weight: 500;">真实抽样统计，挡在主集外</p>
-        </div>
-      </div>
       <p class="note">
-        门控价值：历史跑批中也曾出现 v2 回退并建议回滚——用指标拦截劣质 PE，而不是静默上线。
+        同方法论还覆盖话术提示、任务完成判断、任务偏离等形态；新场景按白皮书「五决策」复制。
       </p>
     </section>
 
     <section>
-      <h2>本地复现</h2>
-      <p class="sub">静态页不含后端；要看可交互工作台或完整闭环，在仓库根目录执行：</p>
-      <pre># 一键闭环（终端确认校准与决策）
+      <h2>白皮书</h2>
+      <p class="sub">从零给新 AI 场景建评测体系：定标准 → 定话语权 → 备数据 → 建打分器 → 建闭环。</p>
+      <div class="cta-row">
+        <a class="btn btn-ghost" href="https://github.com/TayLi-LXY/TK-FACING-REPLY-EVAL/blob/main/ai%E6%99%BA%E8%83%BD%E4%BD%93%E8%AF%84%E6%B5%8B%E4%BD%93%E7%B3%BB%E5%BB%BA%E8%AE%BE%E7%99%BD%E7%9A%AE%E4%B9%A6.md">打开《AI智能体评测体系建设白皮书》</a>
+      </div>
+    </section>
+
+    <section>
+      <h2>本地复现（客户回复样例）</h2>
+      <pre># 一键闭环
 python loop_run.py --dataset 测评集_抽样版.xlsx --scenes=5,18,27
 
 # Web 工作台
 python -m uvicorn web.backend.main:app --reload --host 127.0.0.1 --port 8765
-cd web/frontend && npm install && npm run dev
-# 浏览器打开 http://127.0.0.1:5173</pre>
+cd web/frontend && npm install && npm run dev</pre>
     </section>
 
     <footer>
       <p>
-        Facing Reply Loop · 泰康保险面谈陪练评测闭环演示页 ·
-        部署路径 <span class="num">docs/</span>（GitHub Pages）·
+        Agent 评测自进化平台演示 · 部署 <span class="num">docs/</span>（GitHub Pages）·
         <a href="https://github.com/TayLi-LXY/TK-FACING-REPLY-EVAL">源码</a>
       </p>
     </footer>

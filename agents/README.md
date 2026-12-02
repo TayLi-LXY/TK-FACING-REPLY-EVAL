@@ -1,11 +1,14 @@
-# 角色提示词
+# 角色提示词（可按场景整包替换）
 
-每个子目录是一个角色：`AGENT.md`（说明）+ 实际注入模型的 `.md`。
+每个子目录是一个角色包：`AGENT.md`（说明）+ 注入模型的 `.md`。  
+接入新业务 Agent 时，通常替换 **评分器 / 分析器 / 优化器 / 编排器**（及 Generator / 被评 PE）；详见根目录 [接入指南.md](../接入指南.md)。
 
-| 目录 | 脚本 | 职责 |
-| --- | --- | --- |
-| `generator/` | `run.py` | 模拟客户回复 |
-| `scorer/` | `eval.py` | 多维 ABCD 打分 |
-| `analyzer/` | `loop_analyze.py` | 按维诊断 + 汇总 |
-| `optimizer/` | `loop_optimize.py` | 改写 PE 草稿 |
-| `orchestrator/` | `loop_run.py` / Web | 推进闭环阶段 |
+| 目录 | 脚本 | 职责 | 可替换？ |
+| --- | --- | --- | --- |
+| `generator/` | `run.py` | 被评侧生成（样例：模拟客户回复） | 是 |
+| `scorer/` | `eval.py` | 评分器：多维 ABCD / 判定打分 | 是（新场景核心） |
+| `analyzer/` | `loop_analyze.py` | 分析器：按维诊断 + 汇总方向 | 是 |
+| `optimizer/` | `loop_optimize.py` | 优化器：按校准结论改写 PE 草稿 | 是 |
+| `orchestrator/` | `loop_run.py` / Web | 编排器：推进阶段与 HITL 门控 | 是（策略可调） |
+
+当前仓库内容为 **客户回复** 样例配置；换场景时复制目录结构、改提示词与列拼装，不必改状态机骨架。
